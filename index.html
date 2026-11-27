@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gospel Keys Brasil 🎹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            padding-bottom: 40px;
+        }
+        header {
+            background-color: #0f3460;
+            padding: 25px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 26px;
+            color: #e94560;
+            margin-bottom: 8px;
+        }
+        header p {
+            font-size: 16px;
+            color: #aaaaaa;
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 25px 15px;
+            background-color: #16213e;
+        }
+        .nav button {
+            padding: 14px 22px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .nav button:hover, .nav button.active {
+            background-color: #ff6b81;
+        }
+        .content {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .card {
+            background-color: #0f3460;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            color: #e94560;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .card h3 {
+            color: #ffd700;
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+        .card p {
+            line-height: 1.8;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .keyboard {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        .key-white {
+            width: 50px;
+            height: 150px;
+            background: white;
+            color: #333;
+            margin: 1px;
+            border-radius: 0 0 6px 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .key-white.highlight {
+            background: #ffd700;
+        }
+        .finger {
+            color: #e94560;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .box {
+            background-color: #16213e;
+            padding: 18px;
+            border-radius: 8px;
+        }
+        .box h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            background-color: #e94560;
+        }
+        .dica {
+            background-color: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .ouro {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .semana {
+            border-left: 3px solid #e94560;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+        .semana h4 {
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎵 Gospel Keys Brasil</h1>
+    <p>Aprenda a Tocar como os Tecladistas Americanos — Passo a Passo</p>
+</header>
+
+<div class="nav">
+    <button class="active" onclick="mostrarPagina(0)">🏠 Início</button>
+    <button onclick="mostrarPagina(1)">📚 Módulo 1</button>
+    <button onclick="mostrarPagina(2)">📚 Módulo 2</button>
+    <button onclick="mostrarPagina(3)">🔑 Inversões</button>
+    <button onclick="mostrarPagina(4)">🔥 Acordes 7ª</button>
+    <button onclick="mostrarPagina(5)">🗓️ Rotina</button>
+    <button onclick="mostrarPagina(6)">📖 Cola Rápida</button>
+</div>
+
+<div class="content">
+
+<!-- PÁGINA 0 — INÍCIO -->
+<div class="page active" id="pag0">
+    <div class="card">
+        <h2>👋 Bem-vindo!</h2>
+        <p>Esse aplicativo foi feito para você aprender a tocar teclado com o estilo dos melhores tecladistas americanos — de forma simples, com figuras e posição dos dedos.</p>
+        
+        <h3>🎯 O que você vai aprender:</h3>
+        <p>✅ Notas e posição das mãos<br>
+        ✅ Acordes principais<br>
+        ✅ <span class="ouro">Inversões</span> — o segredo do som americano<br>
+        ✅ Acordes de 7ª — aquele som cheio e profissional<br>
+        ✅ Como trocar acordes sem parar<br>
+        ✅ Rotina de estudo semanal</p>
+        
+        <div class="dica">
+            💡 <strong>Como usar:</strong> Clique nos botões acima para navegar. Vá um passo de cada vez — não pula etapas!
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA 1 — MÓDULO 1 -->
+<div class="page" id="pag1">
+    <div class="card">
+        <h2>📚 Módulo 1 — Conhecendo o Teclado</h2>
+        
+        <h3>🎵 Como as notas estão organizadas</h3>
+        <p>As teclas brancas seguem a sequência: <strong>Dó - Ré - Mi - Fá - Sol - Lá - Si</strong> e recomeça.</p>
+        <p>O Dó está SEMPRE à esquerda de um grupo de 2 teclas pretas!</p>
+        
+        <div class="keyboard">
+            <div class="key-white" style="margin-left: 10px;">Dó<div class="finger">1</div></div>
+            <div class="key-white">Ré<div class="finger">2</div></div>
+            <div class="key-white">Mi<div class="finger">3</div></div>
+            <div class="key-white">Fá<div class="finger">4</div></div>
+            <div class="key-white">Sol<div class="finger">5</div></div>
+            <div class="key-white">Lá</div>
+            <div class="key-white">Si</div>
+        </div>
+        
+        <h3>✋ Posição da mão</h3>
+        <p>Imagina uma bolinha na palma da mão — dedos curvos, tocando com a ponta!</p>
+        
+        <div class="grid">
+            <div class="box">
+                <h4>🖐️ Mão Direita</h4>
+                <p>1️⃣ Polegar → Dó<br>
+                2️⃣ Indicador → Ré<br>
+                3️⃣ Médio → Mi<br>
+                4️⃣ Anelar → Fá<br>
+                5️⃣ Mindinho → Sol</p>
+            </div>
+            <div class="box">
+                <h4>💡 Dicas</h4>
+                <p>✅ Relaxa o pulso<br>
+                ✅ Não força os dedos<br>
+                ✅ Depois aprende sem olhar!</p>
+            </div>
+        </div>
+        
+        <div class="dica">
+            🎯 <strong>Exercício:</strong> Acha todos os "Dó" no teclado sem olhar. Pratica 5 minutos!
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA 2 — MÓDULO 2 -->
+<div class="page" id="pag2">
+    <div class="card">
+        <h2>📚 Módulo 2 — Seus Primeiros Acordes</h2>
+        <p>Um acorde = <strong>3 notas tocadas juntas</strong>.</p>
+        
+        <h3>🎵 Acorde de Dó — C</h3>
+        <p>Notas: Dó + Mi + Sol | Dedos: 1 + 3 + 5</p>
+        <div class="keyboard">
+            <div class="key-white highlight" style="margin-left: 10px;">Dó<div class="finger">1</div></div>
+            <div class="key-white"></div>
+            <div class="key-white highlight">Mi<div class="finger">3</div></div>
+            <div class="key-white"></div>
+            <div class="key-white highlight">Sol<div class="finger">5</div></div>
+            <div class="key-white"></div>
+            <div class="key-white"></div>
+        </div>
+        
+        <h3>🎵 Acorde de Sol — G</h3>
+        <p>Notas: Sol + Si + Ré | Dedos: 1 + 3 + 5</p>
+        <div class="keyboard">
+            <div class="key-white" style="margin-left: 10px;"></div>
+            <div class="key-white"></div>
+            <div class="key-white highlight">Sol<div class="finger">1</div></div>
+            <div class="key-white"></div>
+            <div class="key-white highlight">Si<div class="finger">3</div></div>
+            <div class="key-white"></div>
+            <div class="key-white highlight">Ré<div class="finger">5</div></div>
+        </div>
+        
+        <h3>🎵 Acorde de Fá — F</h3>
+        <p>Notas: Fá + Lá + Dó | Dedos: 1 + 3 + 5</p>
+        
+        <div class="dica">
+            🎯 <strong>Prática:</strong> Toca C → G → C → F → C. Repete até conseguir sem parar!
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA 3 — INVERSÕES -->
+<div class="page" id="pag3">
+    <div class="card">
+        <h2>🔑 Módulo 3 — O Segredo: Inversões!</h2>
+        <p>Um acorde pode ser tocado de <span class="ouro">3 jeitos diferentes</span>!</p>
+        
+        <div class="grid">
+            <div class="box">
+                <h4>🔵 Raiz</h4>
+                <p>Dó — Mi — Sol<br>Dedos: 1 — 3 — 5</p>
+            </div>
+            <div class="box">
+                <h4>🟡 1ª Inv</h4>
+                <p>Mi — Sol — Dó<br>Dedos: 1 — 2 — 5</p>
+            </div>
+        </div>
+        <div class="box">
+            <h4>🟢 2ª Inv</h4>
+            <p>Sol — Dó — Mi<br>Dedos: 1 — 4 — 5</p>
+        </div>
+        
+        <h3>💡 Por que usar?</h3>
+        <p>Menos movimento da mão = troca mais suave = <span class="ouro">som mais profissional!</span></p>
+        
+        <div class="dica">
+            ✅ <strong>Regra de Ouro:</strong> Sempre escolha a inversão mais perto do acorde anterior!
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA 4 — ACORDES DE 7ª -->
+<div class="page" id="pag4">
+    <div class="card">
+        <h2>🔥 Módulo 4 — Acordes de 7ª</h2>
+        <p>Acordes de 7ª dão aquele som <span class="ouro">cheio e gospel</span>!</p>
+        
+        <table>
+            <tr>
+                <th>Acorde</th>
+                <th>Notas</th>
+                <th>Como soa</th>
+            </tr>
+            <tr>
+                <td><strong>Cmaj7</strong></td>
+                <td>Dó-Mi-Sol-Si</td>
+                <td>😌 Calmo, worship</td>
+            </tr>
+            <tr>
+                <td><strong>C7</strong></td>
+                <td>Dó-Mi-Sol-Si♭</td>
+                <td>🎵 Gospel clássico</td>
+            </tr>
+            <tr>
+                <td><strong>Dm7</strong></td>
+                <td>Ré-Fá-Lá-Dó</td>
+                <td>🥺 Suave, emocionante</td>
+            </tr>
+            <tr>
+                <td><strong>G7</strong></td>
+                <td>Sol-Si-Ré-Fá</td>
+                <td>➡️ Volta pro C</td>
+            </tr>
+        </table>
+        
+        <h3>🎯 A sequência mais famosa:</h3>
+        <p class="ouro" style="font-size: 20px; text-align: center; margin: 15px 0;">Cmaj7 → Dm7 → G7 → Cmaj7</p>
+        <p style="text-align: center;">Aparece em 80% das músicas de gospel!</p>
+    </div>
+</div>
+
+<!-- PÁGINA 5 — ROTINA -->
+<div class="page" id="pag5">
+    <div class="card">
+        <h2>🗓️ Rotina de Estudo — 15 Minutos/Dia</h2>
+        
+        <div class="semana">
+            <h4>📅 Segunda — Notas e Mão</h4>
+            <p>Encontrar as notas no teclado. Posição correta dos dedos.</p>
+        </div>
+        <div class="semana">
+            <h4>📅 Terça — Acordes Básicos</h4>
+            <p>C, G, F trocando devagar. Mão esquerda na nota grave.</p>
+        </div>
+        <div class="semana">
+            <h4>📅 Quarta — Inversões</h4>
+            <p>Praticar as 3 posições de cada acorde. Usar a mais próxima ao trocar.</p>
+        </div>
+        <div class="semana">
+            <h4>📅 Quinta — Acordes de 7ª</h4>
+            <p>Cmaj7, Dm7, G7. Praticar a sequência completa.</p>
+        </div>
+        <div class="semana">
+            <h4>📅 Sexta — Tocar uma música</h4>
+            <p>Escolha uma música simples e toca do início ao fim.</p>
+        </div>
+        <div class="semana">
+            <h4>📅 Sábado & Domingo — Descansar</h4>
+            <p>Ouvir músicas que você gosta e prestar atenção nos acordes! 😊</p>
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA 6 — COLA RÁPIDA -->
+<div class="page" id="pag6">
+    <div class="card">
+        <h2>📖 Cola Rápida — Sempre com Você!</h2>
+        
+        <h3>🎵 Acordes Principais</h3>
+        <table>
+            <tr>
+                <th>Acorde</th>
+                <th>Notas</th>
+                <th>Dedos</th>
+            </tr>
+            <tr>
+                <td>C</td>
+                <td>Dó-Mi-Sol</td>
+                <td>1-3-5</td>
+            </tr>
+            <tr>
+                <td>G</td>
+                <td>Sol-Si-Ré</td>
+                <td>1-3-5</td>
+            </tr>
+            <tr>
+                <td>F</td>
+                <td>Fá-Lá-Dó</td>
+                <td>1-3-5</td>
+            </tr>
+            <tr>
+                <td>Am</td>
+                <td>Lá-Dó-Mi</td>
+                <td>1-3-5</td>
+            </tr>
+            <tr>
+                <td>Dm</td>
+                <td>Ré-Fá-Lá</td>
+                <td>1-3-5</td>
+            </tr>
+            <tr>
+                <td>Em</td>
+                <td>Mi-Sol-Si</td>
+                <td>1-3-5</td>
+            </tr>
+        </table>
+        
+        <h3>🔄 Inversões de C</h3>
+        <p><strong>Raiz:</strong> Dó-Mi-Sol</p>
+        <p><strong>1ª Inv:</strong> Mi-Sol-Dó</p>
+        <p><strong>2ª Inv:</strong> Sol-Dó-Mi</p>
+        
+        <div class="dica">
+            💛 <strong>Boa sorte!</strong> Pratica todos os dias, mesmo que 15 minutos. Em 3 meses você vai tocar diferente! 🎹
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function mostrarPagina(numero) {
+    // Esconde todas as páginas
+    var paginas = document.querySelectorAll('.page');
+    for (var i = 0; i < paginas.length; i++) {
+        paginas[i].classList.remove('active');
+    }
+    // Mostra a página selecionada
+    document.getElementById('pag' + numero).classList.add('active');
+    
+    // Marca botão ativo
+    var botoes = document.querySelectorAll('.nav button');
+    for (var j = 0; j < botoes.length; j++) {
+        botoes[j].classList.remove('active');
+    }
+    botoes[numero].classList.add('active');
+}
+</script>
+
+</body>
+</html>
